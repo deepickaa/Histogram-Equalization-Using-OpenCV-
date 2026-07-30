@@ -70,14 +70,60 @@ Display original color image, histogram, enhanced image, and enhanced histogram 
 ## Program
 
 ### Developed By:
-**Name:** ____________________________  
+**Name:** DEEPIKA P
 
 ### Register No:
-____________________________  
-
+212223240024
 ---
 
 ##  Output
+```
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+img = cv2.imread('parrot.jpg',cv2.IMREAD_GRAYSCALE)
+plt.imshow(img, cmap='gray')
+plt.title('original_image')
+plt.show()
+```
+<img width="700" height="462" alt="image" src="https://github.com/user-attachments/assets/6c131020-01cb-44ed-8d75-2bb3b94375bc" />
+
+```
+plt.hist(img.ravel(),256,range = [0, 256]);
+plt.title('Original Image')
+plt.show()
+```
+<img width="685" height="485" alt="image" src="https://github.com/user-attachments/assets/516f10f8-5417-495b-b347-cd589aef43d9" />
+```
+img_eq = cv2.equalizeHist(img)
+plt.hist(img_eq.ravel(), 256, range = [0, 256]); 
+plt.title('Equalized Histogram')
+```
+<img width="665" height="477" alt="image" src="https://github.com/user-attachments/assets/fb35e089-47f7-4dfa-a7f7-1da151226b3b" />
+
+```
+plt.imshow(img_eq, cmap='gray')
+plt.title('original image')
+plt.show()
+```
+<img width="645" height="451" alt="image" src="https://github.com/user-attachments/assets/b057f5be-4037-4483-bf87-43a30ba75e75" />
+
+```
+img = cv2.imread('parrot.jpg', cv2.IMREAD_COLOR)
+img_hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+img_hsv[:,:,2] = cv2.equalizeHist(img_hsv[:, :, 2])
+img_eq = cv2.cvtColor(img_hsv, cv2.COLOR_HSV2BGR)
+plt.subplot(121); plt.imshow(img[:, :, ::-1]); plt.title('Original Color Image')
+plt.subplot(122); plt.imshow(img_eq[:, :, ::-1]); plt.title('Equalized Image')
+```
+
+```
+plt.subplot(221); plt.imshow(img[:, :, ::-1]); plt.title('Original Color Image')
+plt.subplot(222); plt.imshow(img_eq[:, :, ::-1]); plt.title('Equalized Image')
+plt.subplot(223); plt.hist(img.ravel(),256,range = [0, 256]); plt.title('Original Image')
+plt.subplot(224); plt.hist(img_eq.ravel(),256,range = [0, 256]); plt.title('Histogram Equalized');plt.show()
+```
+<img width="662" height="480" alt="image" src="https://github.com/user-attachments/assets/ed775666-ee7d-4a54-9f30-8faf6375e617" />
 
 ### Grayscale Histogram Equalization
 
